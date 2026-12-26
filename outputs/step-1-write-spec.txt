@@ -1,0 +1,4 @@
+$ pdd-kit tool lemmascript trust src/shipping.ts
+NO PROOF   shippingFee  src/shipping.ts  no theorem shippingFee.spec states the generated shippingFee.spec_triple: write prove_correct shippingFee in its .proof.lean
+UNPROVEN   src/shipping.ts  proof shippingFee in src/shipping.ts: the tools' output holds no evidence for it
+trust account: 1 problem(s): read the lines above
