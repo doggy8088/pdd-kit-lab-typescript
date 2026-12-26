@@ -11,4 +11,13 @@ def shippingFee (total : Int) : Int :=
   else
     50
 
+def payable (subtotal : Int) (coupon : Int) : Int :=
+  if coupon ≤ subtotal then
+    subtotal - coupon
+  else
+    0
+
+def checkoutFee (subtotal : Int) (coupon : Int) : Int :=
+  shippingFee (payable subtotal coupon)
+
 end Pure

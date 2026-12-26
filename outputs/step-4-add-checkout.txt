@@ -1,0 +1,5 @@
+$ pdd-kit tool lemmascript trust src/shipping.ts
+proven     shippingFee  src/shipping.ts  «shipping.proof» proves shippingFee.spec, the generated shippingFee.spec_triple
+proven     payable  src/shipping.ts  «shipping.proof» proves payable.spec, the generated payable.spec_triple
+proven     checkoutFee  src/shipping.ts  «shipping.proof» proves checkoutFee.spec, the generated checkoutFee.spec_triple
+trust account: justified

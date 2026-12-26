@@ -12,3 +12,19 @@ method shippingFee (total : Int) returns (res : Int)
   ensures ensures_2: (total < 500 → res = 50 : Prop)
   do
     return Pure.shippingFee total
+
+method payable (subtotal : Int) (coupon : Int) returns (res : Int)
+  requires require_1: (subtotal ≥ 0 : Prop)
+  requires require_2: (coupon ≥ 0 : Prop)
+  ensures ensures_1: (coupon ≤ subtotal → res = subtotal - coupon : Prop)
+  ensures ensures_2: (coupon > subtotal → res = 0 : Prop)
+  do
+    return Pure.payable subtotal coupon
+
+method checkoutFee (subtotal : Int) (coupon : Int) returns (res : Int)
+  requires require_1: (subtotal ≥ 0 : Prop)
+  requires require_2: (coupon ≥ 0 : Prop)
+  ensures ensures_1: (subtotal - coupon ≥ 500 → res = 0 : Prop)
+  ensures ensures_2: (subtotal - coupon < 500 → res = 50 : Prop)
+  do
+    return Pure.checkoutFee subtotal coupon
