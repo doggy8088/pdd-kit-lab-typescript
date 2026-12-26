@@ -9,3 +9,7 @@ test('499 元要付運費', () => {
 test('501 元免運', () => {
   assert.equal(shippingFee(501), 0);
 });
+
+test('剛好 500 元免運', () => {
+  assert.equal(shippingFee(500), 0);
+});

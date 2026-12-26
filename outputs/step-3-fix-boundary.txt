@@ -1,0 +1,8 @@
+$ pdd-kit tool lemmascript trust src/shipping.ts
+proven     shippingFee  src/shipping.ts  «shipping.proof» proves shippingFee.spec, the generated shippingFee.spec_triple
+trust account: justified
+
+$ node --test test/shipping.test.ts
+✔ 499 元要付運費
+✔ 501 元免運
+✔ 剛好 500 元免運

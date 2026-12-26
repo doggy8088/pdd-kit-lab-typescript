@@ -6,7 +6,7 @@ import LemmaScript
 namespace Pure
 
 def shippingFee (total : Int) : Int :=
-  if total > 500 then
+  if total ≥ 500 then
     0
   else
     50
