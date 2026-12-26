@@ -1,0 +1,65 @@
+{
+  "setup": "pdd-kit tool lemmascript install",
+  "steps": [
+    {
+      "tag": "step-0-start",
+      "title": "起點，測試全部通過的運費函式",
+      "run": [
+        {
+          "cmd": "node --test test/shipping.test.ts",
+          "match": "✔ 501 元免運",
+          "fails": false
+        }
+      ]
+    },
+    {
+      "tag": "step-1-write-spec",
+      "title": "用註解寫下規格",
+      "run": [
+        {
+          "cmd": "pdd-kit tool lemmascript trust src/shipping.ts",
+          "match": "NO PROOF",
+          "fails": true
+        }
+      ]
+    },
+    {
+      "tag": "step-2-write-proof",
+      "title": "寫出證明，發現程式有錯",
+      "run": [
+        {
+          "cmd": "pdd-kit tool lemmascript trust src/shipping.ts",
+          "match": "UNPROVEN",
+          "fails": true
+        }
+      ]
+    },
+    {
+      "tag": "step-3-fix-boundary",
+      "title": "修正剛好 500 元的運費",
+      "run": [
+        {
+          "cmd": "pdd-kit tool lemmascript trust src/shipping.ts",
+          "match": "trust account: justified",
+          "fails": false
+        },
+        {
+          "cmd": "node --test test/shipping.test.ts",
+          "match": "✔ 剛好 500 元免運",
+          "fails": false
+        }
+      ]
+    },
+    {
+      "tag": "step-4-add-checkout",
+      "title": "加入折價券與結帳運費",
+      "run": [
+        {
+          "cmd": "pdd-kit tool lemmascript trust src/shipping.ts",
+          "match": "trust account: justified",
+          "fails": false
+        }
+      ]
+    }
+  ]
+}

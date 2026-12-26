@@ -1,0 +1,3 @@
+$ node --test test/shipping.test.ts
+✔ 499 元要付運費
+✔ 501 元免運
