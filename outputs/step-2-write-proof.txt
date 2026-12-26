@@ -1,0 +1,5 @@
+$ pdd-kit tool lemmascript trust src/shipping.ts
+PROBLEM    Lean's audit of src/shipping.ts didn't run: lake build of its Lake package's modules exited 1: error: src/shipping.proof.lean:7:38: `grind` failed, and the audit would read the .olean files an earlier build left
+UNPROVEN   src/shipping.ts  proof shippingFee in src/shipping.ts: the tools' output holds no evidence for it
+UNPROVEN   src/shipping.ts  audit src/shipping.ts: the tools' output holds no evidence for it
+trust account: 3 problem(s): read the lines above
